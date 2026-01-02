@@ -1,0 +1,9 @@
+<app-custom-scrollbars
+  [class]="className + 'custom-scrollbar'"
+  [config]="{
+    suppressScrollX: disableHorizontalScroll,
+    suppressScrollY: disableVerticalScroll
+  }"
+>
+  <ng-content></ng-content>
+</app-custom-scrollbars>

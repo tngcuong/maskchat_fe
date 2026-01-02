@@ -1,0 +1,30 @@
+<app-loader *ngIf="isLoading$ | async"></app-loader>
+<div class="page">
+  <div class="overlay"></div>
+  <div class="card">
+    <h1 class="brand">Mask chat</h1>
+    <p class="subtitle">Kết nối — gặp gỡ những người thú vị</p>
+
+    <form class="form">
+      <label>
+        <input type="email" name="email" placeholder="Email" required />
+      </label>
+      <label>
+        <input type="password" name="password" placeholder="Mật khẩu" required />
+      </label>
+
+      <button type="submit" class="btn">Đăng nhập</button>
+
+      <button type="button" class="btn-google" (click)="handleLoginGoogle()">
+        <i class="fa-brands fa-google" ></i>
+        <span>Đăng nhập với Google</span>
+      </button>
+      
+      <div class="meta">
+        <a routerLink="/register">Tạo tài khoản mới</a>
+      </div>
+
+      <!-- <div *ngIf="error" class="error"></div> -->
+    </form>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+$bg-scrollbar: #000; // bạn có thể đổi màu mặc định ở đây
+
+.custom-scrollbar {
+  height: 100%;
+  width : 100%;
+
+  // Thanh dọc & ngang
+  ::ng-deep .ps__rail-x,
+  ::ng-deep .ps__rail-y {
+    opacity   : 0;
+    transition: opacity 0.3s;
+    background: transparent;
+  }
+
+  &:hover {
+
+    ::ng-deep .ps__rail-x,
+    ::ng-deep .ps__rail-y {
+      opacity: 1 !important;
+    }
+  }
+
+  // Thumb dọc & ngang
+  ::ng-deep .ps__thumb-x,
+  ::ng-deep .ps__thumb-y {
+    background-color: rgba($bg-scrollbar, 0.4);
+    box-shadow      : inset 1px 1px 0 rgba($bg-scrollbar, 0.10),
+      inset 0 -1px 0 rgba($bg-scrollbar, 0.07);
+    border-radius: 10px;
+    cursor       : pointer;
+    transition   : all 0.2s;
+
+    &:hover {
+      background-color: rgba($bg-scrollbar, 0.8);
+      box-shadow      : inset 1px 1px 1px rgba($bg-scrollbar, 0.5);
+    }
+
+    &:active {
+      background-color: rgba($bg-scrollbar, 0.9);
+      box-shadow      : inset 1px 1px 3px rgba($bg-scrollbar, 0.6);
+    }
+  }
+
+  // Độ dày thanh cuộn
+  ::ng-deep .ps__rail-x {
+    height: 5px !important;
+
+    &:hover,
+    &:active {
+      height: 10px !important;
+    }
+  }
+
+  ::ng-deep .ps__rail-y {
+    width: 5px !important;
+
+    &:hover,
+    &:active {
+      width: 10px !important;
+    }
+  }
+}
